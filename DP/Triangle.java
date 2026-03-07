@@ -43,7 +43,7 @@ class Solution {
 
         // return dp[0][0];
 
-        // Space-optimized ---> O(1) Space Complexity
+        // Space-optimized ---> O(N) Space Complexity
         int n = triangle.size();
         int[] prev = new int[n];
 
