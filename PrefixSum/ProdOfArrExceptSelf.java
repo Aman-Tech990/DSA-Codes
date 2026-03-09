@@ -3,16 +3,32 @@ class Solution {
         int n = nums.length;
         int[] res = new int[n];
 
-        int prefix = 1;
-        for (int i=0; i<n; i++) {
-            res[i] = prefix;
-            prefix *= nums[i];
+        // int[] pref = new int[n];
+        // pref[0] = 1;
+        // for (int i=1; i<n; i++) {
+        //     pref[i] = pref[i-1] * nums[i-1];
+        // }
+
+        // int[] suff = new int[n];
+        // suff[n-1] = 1;
+        // for (int i=n-2; i>=0; i--) {
+        //     suff[i] = suff[i+1] * nums[i+1];
+        // } 
+
+        // for (int i=0; i<n; i++) {
+        //     res[i] = pref[i] * suff[i];
+        // }
+
+        // Space Optimized 
+        res[0] = 1;
+        for (int i=1; i<n; i++) {
+            res[i] = res[i-1] * nums[i-1];
         }
 
         int suffix = 1;
-        for (int i=n-1; i>=0; i--) {
+        for(int i=n-2; i>=0; i--) {
+            suffix *= nums[i+1];
             res[i] *= suffix;
-            suffix *= nums[i];
         }
 
         return res;
