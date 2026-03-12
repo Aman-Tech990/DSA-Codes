@@ -1,0 +1,1 @@
+{"name":"Local: LineTrip","url":"d:\\DSA Codes\\Codeforces\\LineTrip.java","tests":[{"id":1773249366695,"input":"3\n3 7\n1 2 5\n3 6\n1 2 5\n1 10\n7\n","output":"4\n3\n7\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\DSA Codes\\Codeforces\\LineTrip.java","group":"local","local":true}
