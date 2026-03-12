@@ -23,16 +23,40 @@ class Solution {
         // return totalFlips;
 // -------------------------------------------------------------------------------
 
-        // O(1) S.C. Approach But not preferable in interviews due to chaning given input
+        // // O(1) S.C. Approach But not preferable in interviews due to chaning given input
+        // int n = nums.length, currentFlips = 0, totalFlips = 0;
+
+        // boolean[] flipped = new boolean[n];
+        // for (int i=0; i<n; i++) {
+        //     if (i >= k && nums[i-k] == 2) {
+        //         currentFlips--;
+        //     }
+
+        //     if (currentFlips % 2 == nums[i]) {
+
+        //         if (i + k > n) {
+        //             return -1;
+        //         }
+                
+        //         currentFlips++;
+        //         totalFlips++;
+        //         nums[i] = 2;
+        //     }
+        // }
+        // return totalFlips;
+
+// -------------------------------------------------------------------------------
+
+        // O(K) S.C. Approach using Deque
         int n = nums.length, currentFlips = 0, totalFlips = 0;
 
-        boolean[] flipped = new boolean[n];
+        Deque<Integer> dq = new LinkedList<>();
         for (int i=0; i<n; i++) {
-            if (i >= k && nums[i-k] == 2) {
-                currentFlips--;
+            if (dq.size() == k) {
+                currentFlips -= dq.pollFirst();
             }
 
-            if (currentFlips % 2 == nums[i]) {
+            if ((currentFlips % 2) == nums[i]) {
 
                 if (i + k > n) {
                     return -1;
@@ -40,7 +64,9 @@ class Solution {
                 
                 currentFlips++;
                 totalFlips++;
-                nums[i] = 2;
+                dq.addLast(1);
+            } else {
+                dq.addLast(0);
             }
         }
         return totalFlips;
