@@ -10,7 +10,7 @@ class Solution {
         //     }
 
         //     if (currentFlips % 2 == nums[i]) {
-
+                                                                                                                                                                                        
         //         if (i + k > n) {
         //             return -1;
         //         }
@@ -22,8 +22,7 @@ class Solution {
         // }
         // return totalFlips;
 // -------------------------------------------------------------------------------
-
-        // // O(1) S.C. Approach But not preferable in interviews due to chaning given input
+        // O(1) S.C. Approach But not preferable in interviews due to chaning given input
         // int n = nums.length, currentFlips = 0, totalFlips = 0;
 
         // boolean[] flipped = new boolean[n];
@@ -44,9 +43,7 @@ class Solution {
         //     }
         // }
         // return totalFlips;
-
 // -------------------------------------------------------------------------------
-
         // O(K) S.C. Approach using Deque
         int n = nums.length, currentFlips = 0, totalFlips = 0;
 
@@ -72,3 +69,4 @@ class Solution {
         return totalFlips;
     }
 }
+                                                                                                                                                                                     
