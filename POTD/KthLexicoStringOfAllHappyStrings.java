@@ -44,7 +44,6 @@ class Solution {
         StringBuilder result = new StringBuilder();
         int[] count = new int[1];
         solve(new StringBuilder(), count, n, k, result);
-        if (k > result.length()) return "";
         return result.toString();
     }
 }
