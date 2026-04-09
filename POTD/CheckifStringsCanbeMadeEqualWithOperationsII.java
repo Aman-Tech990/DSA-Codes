@@ -1,7 +1,3 @@
-public class CheckifStringsCanbeMadeEqualWithOperationsII {
-
-}
-
 class Solution {
     public boolean checkStrings(String s1, String s2) {
         // O(n) T.C & O(26) S.C
