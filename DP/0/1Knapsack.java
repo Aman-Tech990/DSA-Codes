@@ -43,7 +43,7 @@ class Solution {
     
         for (int i=n-1; i>=0; i--) {
             int[] curr = new int[W+1];
-            for (int j=0; j<=W; j++) {
+            for (int j = W; j >= 0; j--) {
                 int notTake = prev[j];
                 int take = Integer.MIN_VALUE;
                 if (wt[i] <= j) {
