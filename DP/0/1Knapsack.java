@@ -42,16 +42,16 @@ class Solution {
         int[] prev = new int[W+1];
     
         for (int i=n-1; i>=0; i--) {
-            int[] curr = new int[W+1];
+            // int[] curr = new int[W+1];
             for (int j = W; j >= 0; j--) {
                 int notTake = prev[j];
                 int take = Integer.MIN_VALUE;
                 if (wt[i] <= j) {
                     take = val[i] + prev[j-wt[i]];
                 }
-                curr[j] = Math.max(take, notTake);
+                prev[j] = Math.max(take, notTake);
             }
-            prev = curr;
+            // prev = curr;
         }
     
         return prev[W];
