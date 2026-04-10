@@ -1,5 +1,5 @@
 class Solution {
-    // // Memoization
+    // // Memoization --> T.C. : O(n*sum), S.C. : O(n*sum) + O(sum)
     // private int getMin(int idx, int n, int[] coins, int sum, int[][] dp) {
     //     if (idx == 0) {
     //         if (sum % coins[idx] == 0) return sum / coins[idx];
@@ -20,7 +20,7 @@ class Solution {
     // }
 
     public int minCoins(int coins[], int sum) {
-        // // Tabulation
+        // // Tabulation --> T.C. : O(n*sum), S.C. : O(n*sum) 
         // int n = coins.length;
         // int[][] dp = new int[n][sum+1];
         
@@ -45,7 +45,7 @@ class Solution {
         
         // return dp[n-1][sum] >= (int)(1e9) ? -1 : dp[n-1][sum];
         
-        // Space-optimized
+        // Space-optimized --> T.C. : O(n*sum), S.C. : O(sum)
         int n = coins.length;
         int[] prev = new int[sum+1];
         
