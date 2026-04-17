@@ -25,30 +25,58 @@ class Solution {
     // }
 
     public int maxProfit(int[] prices) {
-        // Tabulation --> T.C. :- O(N * 2) S.C. :- O(N * 2)
+        // // Tabulation --> T.C. :- O(N * 2) S.C. :- O(N * 2)
+        // int n = prices.length;
+        // int[][] dp = new int[n+1][2];
+        // dp[n][0] = 0;
+        // dp[n][1] = 0;
+
+        // for (int idx=n-1; idx>=0; idx--) {
+        //     for (int canBuy=0; canBuy<=1; canBuy++) {
+        //         int profit = 0;
+        //         if (canBuy == 1) {
+        //             profit = Math.max(
+        //                 -prices[idx] + dp[idx+1][0],
+        //                 0 + dp[idx+1][1]
+        //             );
+        //         } else {
+        //             int val = (idx + 2 < n) ? dp[idx+2][1] : 0; 
+        //             profit = Math.max(
+        //                 prices[idx] + val,
+        //                 0 + dp[idx+1][0]
+        //             );
+        //         }
+        //         dp[idx][canBuy] = profit;
+        //     }
+        // }
+        // return dp[0][1];
+
+        // Space-optmized --> T.C. :- O(N * 2) S.C. :- O(2) + O(2)
         int n = prices.length;
-        int[][] dp = new int[n+1][2];
-        dp[n][0] = 0;
-        dp[n][1] = 0;
+        int[] after2 = new int[2];
+        int[] after1 = new int[2];
 
         for (int idx=n-1; idx>=0; idx--) {
+            int[] curr = new int[2];
             for (int canBuy=0; canBuy<=1; canBuy++) {
-                int profit = 0;
-                if (canBuy == 1) {
-                    profit = Math.max(
-                        -prices[idx] + dp[idx+1][0],
-                        0 + dp[idx+1][1]
-                    );
-                } else {
-                    int val = (idx + 2 < n) ? dp[idx+2][1] : 0; 
-                    profit = Math.max(
-                        prices[idx] + val,
-                        0 + dp[idx+1][0]
-                    );
-                }
-                dp[idx][canBuy] = profit;
+                
+                curr[1] = Math.max(
+                    -prices[idx] + after1[0],
+                    0 + after1[1]
+                );
+
+                curr[0] = Math.max(
+                    prices[idx] + after2[1],
+                    0 + after1[0]
+                );
             }
+            
+            after2 = after1;
+            after1 = curr;
+        
         }
-        return dp[0][1];
+        
+        return after1[1];
+    
     }
 }
