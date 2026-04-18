@@ -53,7 +53,7 @@ class Solution {
 
         for (int i=n-1; i>=0; i--) {
             int[] curr = new int[n+1];
-            for (int j=i; j>=-1; j--) {
+            for (int j=i-1; j>=-1; j--) {
 
                 int notTake = after[j+1];
 
