@@ -1,17 +1,17 @@
 class Solution {
 
-    private boolean isPalindrome(int i, int j, String s) {
+    // private boolean isPalindrome(int i, int j, String s) {
 
-        while (i < j) {
-            if (s.charAt(i) != s.charAt(j)) {
-                return false;
-            }
-            i++;
-            j--;
-        }
+    //     while (i < j) {
+    //         if (s.charAt(i) != s.charAt(j)) {
+    //             return false;
+    //         }
+    //         i++;
+    //         j--;
+    //     }
 
-        return true;
-    }
+    //     return true;
+    // }
 
     private int getMin(int i, int n, String s, boolean[][] isPal, int[] dp) {
         
@@ -62,3 +62,4 @@ class Solution {
         return getMin(0, n, s, isPal, dp) - 1;
     }
 }
+
