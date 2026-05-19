@@ -1,7 +1,6 @@
 class Solution {
     public boolean canPlaceFlowers(int[] flowerbed, int n) {
-        if (n <= 0) return true;
-        
+
         int len = flowerbed.length;
 
         for (int i=0; i<len; i++) {
@@ -23,6 +22,7 @@ class Solution {
             }
         }
 
-        return false;
+        // Planted atleast n
+        return n <= 0;
     }
 }
