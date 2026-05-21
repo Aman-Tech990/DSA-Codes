@@ -1,0 +1,1 @@
+{"name":"Local: Buttons","url":"d:\\DSA Codes\\Codeforces\\Buttons.java","tests":[{"id":1779281350729,"input":"5\n1 1 1\n9 3 3\n1 2 3\n6 6 9\n2 2 8","output":"First\nFirst\nSecond\nFirst\nSecond"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\DSA Codes\\Codeforces\\Buttons.java","group":"local","local":true}
