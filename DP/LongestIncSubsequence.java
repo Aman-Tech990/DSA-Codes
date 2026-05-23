@@ -1,7 +1,6 @@
 class Solution {
     // // Memoization --> T.C. :- O(n * n) S.C. :- O(n * n) + O(n)
-    // private int getLength(int idx, int prevIdx, int n, int[] nums, int[][] dp) {
-        
+    // private int getLIS(int idx, int prevIdx, int n, int[] nums, int[][] dp) {
     //     if (idx == n) {
     //         return 0;
     //     }
@@ -10,65 +9,63 @@ class Solution {
     //         return dp[idx][prevIdx+1];
     //     }
 
-    //     int len = getLength(idx+1, prevIdx, n, nums, dp); 
+    //     int len = getLIS(idx+1, prevIdx, n, nums, dp);
     //     if (prevIdx == -1 || nums[idx] > nums[prevIdx]) {
-    //         len = Math.max(len, 1 + getLength(idx+1, idx, n, nums, dp));
+    //         len = Math.max(len, 1 + getLIS(idx+1, idx, n, nums, dp));
     //     }
 
     //     return dp[idx][prevIdx+1] = len;
     // }
 
     public int lengthOfLIS(int[] nums) {
-        // int n = nums.length;
-        // int[][] dp = new int[n][n+1];
-        // for (int[] row: dp) {
-        //     Arrays.fill(row, -1);
-        // }
-        // return getLength(0, -1, n, nums, dp);
+    // // Memoization --> T.C. :- O(n * n) S.C. :- O(n * n) + O(n)
+    //     int n = nums.length;
+    //     int[][] dp = new int[n][n+1];
 
-        // // Tabulation --> T.C. :- O(n * n) S.C. :- O(n * n)
-        // int n = nums.length;
-        // int[][] dp = new int[n+1][n+1];
+    //     for (int[] row: dp) {
+    //         Arrays.fill(row, -1);
+    //     }
 
-        // for (int i=n-1; i>=0; i--) {
-        //     for (int j=i; j>=-1; j--) {
+    //     return getLIS(0, -1, n, nums, dp);
 
-        //         int notTake = dp[i+1][j+1];
+    // // Tabulation --> T.C. :- O(n * n) || S.C. :- O(n * n)
+    //     int n = nums.length;
+    //     int[][] dp = new int[n+1][n+1];
 
-        //         int take = 0;
-        //         if (j == -1 || nums[i] > nums[j]) {
-        //             take = 1 + dp[i+1][i+1];
-        //         }
+    //     for (int idx=n-1; idx>=0; idx--) {
+    //         for (int prevIdx=idx-1; prevIdx >= -1; prevIdx--) {
+                
+    //             int len = dp[idx+1][prevIdx+1];
+    //             if (prevIdx == -1 || nums[idx] > nums[prevIdx]) {
+    //                 len = Math.max(len, 1 + dp[idx+1][idx+1]);
+    //             }
 
-        //         dp[i][j+1] = Math.max(take, notTake);
+    //             dp[idx][prevIdx+1] = len;
+    //         }
+    //     }
 
-        //     }
-        // }
-        
-        // return dp[0][0];
+    //     return dp[0][-1+1];
 
-        // Space-optimized --> T.C. :- O(n * n) S.C. :- O(n)
+    // Space optimized --> T.C. :- O(n * n) || S.C. :- O(n)
         int n = nums.length;
-        int[] after = new int[n+1];
+        int[] next = new int[n+1];
 
-        for (int i=n-1; i>=0; i--) {
+        for (int idx=n-1; idx>=0; idx--) {
             int[] curr = new int[n+1];
-            for (int j=i-1; j>=-1; j--) {
-
-                int notTake = after[j+1];
-
-                int take = 0;
-                if (j == -1 || nums[i] > nums[j]) {
-                    take = 1 + after[i+1];
+            for (int prevIdx=idx-1; prevIdx >= -1; prevIdx--) {
+                
+                int len = next[prevIdx+1];
+                if (prevIdx == -1 || nums[idx] > nums[prevIdx]) {
+                    len = Math.max(len, 1 + next[idx+1]);
                 }
 
-                curr[j+1] = Math.max(take, notTake);
-                
+                curr[prevIdx+1] = len;
             }
-            after = curr;
+
+            next = curr;
         }
-        
-        return after[0];
+
+        return next[-1+1];
 
     }
 }
