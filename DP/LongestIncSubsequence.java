@@ -46,26 +46,47 @@ class Solution {
 
     //     return dp[0][-1+1];
 
-    // Space optimized --> T.C. :- O(n * n) || S.C. :- O(n)
-        int n = nums.length;
-        int[] next = new int[n+1];
+    // // Space optimized --> T.C. :- O(n * n) || S.C. :- O(n)
+    //     int n = nums.length;
+    //     int[] next = new int[n+1];
 
-        for (int idx=n-1; idx>=0; idx--) {
-            int[] curr = new int[n+1];
-            for (int prevIdx=idx-1; prevIdx >= -1; prevIdx--) {
+    //     for (int idx=n-1; idx>=0; idx--) {
+    //         int[] curr = new int[n+1];
+    //         for (int prevIdx=idx-1; prevIdx >= -1; prevIdx--) {
                 
-                int len = next[prevIdx+1];
-                if (prevIdx == -1 || nums[idx] > nums[prevIdx]) {
-                    len = Math.max(len, 1 + next[idx+1]);
+    //             int len = next[prevIdx+1];
+    //             if (prevIdx == -1 || nums[idx] > nums[prevIdx]) {
+    //                 len = Math.max(len, 1 + next[idx+1]);
+    //             }
+
+    //             curr[prevIdx+1] = len;
+    //         }
+
+    //         next = curr;
+    //     }
+
+    //     return next[-1+1];
+
+    // ++++++++++++++++++++++++ Tabulatated Approach ++++++++++++++++++++++++++++
+        int n = nums.length;
+        int[] dp = new int[n];
+        
+        Arrays.fill(dp, 1);
+        int maxi = 1;
+
+        for (int idx=0; idx<n; idx++) {
+            for (int prevIdx = 0; prevIdx < idx; prevIdx++) {
+                
+                if (nums[prevIdx] < nums[idx]) {
+                    dp[idx] = Math.max(1 + dp[prevIdx], dp[idx]);
                 }
 
-                curr[prevIdx+1] = len;
             }
 
-            next = curr;
+            maxi = Math.max(maxi, dp[idx]);
         }
 
-        return next[-1+1];
+        return maxi;
 
     }
 }
