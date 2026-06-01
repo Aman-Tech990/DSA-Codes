@@ -1,3 +1,5 @@
+import java.util.*;
+
 class Solution {
     public boolean asteroidsDestroyed(int mass, int[] asteroids) {
         int n = asteroids.length;
