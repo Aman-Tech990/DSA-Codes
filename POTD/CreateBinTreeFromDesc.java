@@ -41,8 +41,9 @@ class Solution {
         }
 
         for (int[] d: descriptions) {
-            if (!childSet.contains(d[0])) {
-                return map.get(d[0]);
+            int parent = d[0];
+            if (!childSet.contains(parent)) {
+                return map.get(parent);
             }
         }
 
