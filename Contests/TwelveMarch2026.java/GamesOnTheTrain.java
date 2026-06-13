@@ -8,16 +8,16 @@ public class GamesOnTheTrain {
         while (t-- > 0) {
             int n = sc.nextInt();
             
-            int mn = Integer.MAX_VALUE;
-            int mx = Integer.MIN_VALUE;
+            int mini = Integer.MAX_VALUE;
+            int maxi = Integer.MIN_VALUE;
 
             for (int i = 0; i < n; i++) {
                 int h = sc.nextInt();
-                mn = Math.min(mn, h);
-                mx = Math.max(mx, h);
+                mini = Math.min(mini, h);
+                maxi = Math.max(maxi, h);
             }
 
-            System.out.println(mx - mn + 1);
+            System.out.println(maxi - mini + 1);
         }   
     }
 
