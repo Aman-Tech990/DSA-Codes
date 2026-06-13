@@ -22,8 +22,8 @@ class Solution {
         long ans = 1;
         
         for (int i=1; i<=n; i++) {
-            ans = (ans * (2 * n - i + 1)) % MOD;
-            ans = (ans * power(i, MOD - 2)) % MOD;
+            ans = (ans * (2 * n - i + 1)) % MOD;  
+            ans = (ans * power(i, MOD - 2)) % MOD;  
         }
         
         return (int) ans;
