@@ -1,0 +1,43 @@
+import java.util.*;
+
+public class TatarTVShow {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        
+        while (t-- > 0) {
+            int n = sc.nextInt();
+            int k = sc.nextInt();
+
+            String s = sc.next();
+            char[] charArr = s.toCharArray();
+
+            for (int i = 0; i < n; i++) {
+                if (i + k >= n) {
+                    break;
+                }
+
+                if (charArr[i] == '1') {
+                    charArr[i] = '0';
+                    charArr[i + k] = (charArr[i + k] == '0') ? '1' : '0';
+                }
+            }
+
+            boolean ok = true;
+            for (int i = 0; i < n; i++) {
+                if (charArr[i] == '1') {
+                    ok = false;
+                    break;
+                }
+            }
+
+            if (ok) {
+                System.out.println("YES");
+            } else {
+                System.out.println("NO");
+            }
+    
+        }
+    }
+}
+
