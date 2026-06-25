@@ -66,19 +66,19 @@ class Solution {
 
         // Filling up DP
         for (int i=n-1; i>=1; i--) {
-            long[] cumSumInc = new long[M+1]; 
-            long[] cumSumDec = new long[M+1];
+            long[] prefixState0 = new long[M+1]; 
+            long[] prefixState1 = new long[M+1];
 
             for (int j=1; j<=M; j++) {
-                cumSumInc[j] = (cumSumInc[j-1] + t[i+1][j][0]) % MOD;  
+                prefixState0[j] = (prefixState0[j-1] + t[i+1][j][0]) % MOD;  
             }
             for (int j=1; j<=M; j++) {
-                cumSumDec[j] = (cumSumDec[j-1] + t[i+1][j][1]) % MOD;  
+                prefixState1[j] = (prefixState1[j-1] + t[i+1][j][1]) % MOD;  
             }
 
             for (int prevVal=1; prevVal<=M; prevVal++) {
-                t[i][prevVal][1] = (cumSumInc[M] - cumSumInc[prevVal] + MOD) % MOD;
-                t[i][prevVal][0] = cumSumDec[prevVal-1];
+                t[i][prevVal][1] = (prefixState0[M] - prefixState0[prevVal] + MOD) % MOD;
+                t[i][prevVal][0] = prefixState1[prevVal-1];
             }
 
         }
