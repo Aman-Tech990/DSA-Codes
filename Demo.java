@@ -2,27 +2,35 @@ import java.util.*;
 
 public class Demo {
 
-    private static boolean isPalindrome(int num) {
-        int rev = 0, temp = num;
+    private static int solve(int num) {
+        String s = String.valueOf(num);
+        int n = s.length();
 
-        while (temp != 0) {
-            rev = (rev * 10) + (temp % 10);
-            temp /= 10;
+        char[] arr = s.toCharArray();
+
+        for (int i = 1; i < n; i++) {
+            char ch1 = arr[i-1];
+            char ch2 = arr[i];
+            int val = Math.abs((ch1 - '0') - (ch2 - '0'));
+            arr[i-1] = (char)val;
+            System.out.print(val + " ");
+            
         }
+        System.out.println();
 
-        return rev == num;
+        String str = new String(arr);
+        return Integer.parseInt(str);
+
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a num-1: ");
-        int num1 = sc.nextInt();
-        System.out.print("Enter a num-2: ");
-        int num2 = sc.nextInt();
+        System.out.print("Enter a num: ");
+        int n = sc.nextInt();
 
-        for (int i = num1; i <= num2; i++) {
-            if (isPalindrome(i)) {
-                System.out.print(i + " ") ;
-            }
+        while (n != 0) {
+            n = solve(n);
+            n /= 10;
         }
 
     }
