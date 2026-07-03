@@ -2,36 +2,22 @@ import java.util.*;
 
 public class Demo {
 
-    private static int solve(int num) {
-        String s = String.valueOf(num);
-        int n = s.length();
-
-        char[] arr = s.toCharArray();
-
-        for (int i = 1; i < n; i++) {
-            char ch1 = arr[i-1];
-            char ch2 = arr[i];
-            int val = Math.abs((ch1 - '0') - (ch2 - '0'));
-            arr[i-1] = (char)val;
-            System.out.print(val + " ");
-            
-        }
-        System.out.println();
-
-        String str = new String(arr);
-        return Integer.parseInt(str);
-
-    }
-
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a num: ");
+        System.out.print("Enter a number of population: ");
         int n = sc.nextInt();
+        System.out.print("Enter number of years: ");
+        int years = sc.nextInt();
 
-        while (n != 0) {
-            n = solve(n);
-            n /= 10;
+        
+        for (int i = 1; i <= years; i++) {
+            n = (n - (int)(0.2 * n)) + 15;
+            if (i % 4 == 0) {
+                n -= 9;
+            }
         }
+
+        System.out.println("Number of people: " + n);
 
     }
 
