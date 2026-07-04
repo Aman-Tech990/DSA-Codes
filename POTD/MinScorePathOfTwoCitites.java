@@ -41,7 +41,28 @@ class Solution {
             adj.get(v).add(new Pair(u, dist));
         }
 
-        dfs(1, n, adj, vis);
+        
+        // BFS 
+        Queue<Pair> q = new ArrayDeque<>();
+        q.offer(new Pair(1, 0));
+        vis[1] = true;
+
+        while (!q.isEmpty()) {
+            Pair curr = q.poll();
+            int node = curr.node;
+
+            for (Pair p: adj.get(node)) {
+                int neigh = p.node;
+                int dist = p.dist;
+                result = Math.min(result, dist);
+
+                if (!vis[neigh]) {
+                    q.offer(new Pair(neigh, dist));
+                    vis[neigh] = true;
+                }
+            }
+        }
+
         return result;
     }
 }
