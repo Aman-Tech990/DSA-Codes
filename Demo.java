@@ -6,19 +6,14 @@ public class Demo {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a number of population: ");
         int n = sc.nextInt();
-        System.out.print("Enter number of years: ");
-        int years = sc.nextInt();
-
-        
-        for (int i = 1; i <= years; i++) {
-            n = (n - (int)(0.2 * n)) + 15;
-            if (i % 4 == 0) {
-                n -= 9;
-            }
+        System.out.print("Enter elements: ");
+        int[] arr = new int[n];
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
         }
 
-        System.out.println("Number of people: " + n);
-
+        
+        
     }
 
 }
