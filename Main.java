@@ -4,7 +4,7 @@ class ListNode {
     int val;
     ListNode next;
 
-    ListNode(int val) {
+    public ListNode(int val) {
         this.val = val;
         this.next = null;
     }
@@ -12,91 +12,70 @@ class ListNode {
 
 public class Main {
 
-    // Build Linked List
-	static ListNode createList(Scanner sc, int n) {
-		ListNode head = null, tail = null;
-
-		for (int i = 0; i < n; i++) {
-			ListNode node = new ListNode(sc.nextInt());
-
-			if (head == null) {
-				head = tail = node;
-			} else {
-				tail.next = node;
-				tail = tail.next;
-			}
-		}
-
-		return head;
-	}
-
-    static void printList(ListNode head) {
-
+    private static void printList(ListNode head) {
         while (head != null) {
             System.out.print(head.val + " ");
             head = head.next;
         }
-
         System.out.println();
     }
 
-    static int length(ListNode head) {
+    private static ListNode createList(Scanner sc, int n) {
+        ListNode head = null;
+        ListNode tail = null;
 
-        int len = 0;
+        for (int i = 0; i < n; i++) {
+            ListNode node = new ListNode(sc.nextInt());
 
-		while (head != null) {
-			len++;
-			head = head.next;
-		}
-		
-        return len;
+            if (head == null) {
+                head = node;
+                tail = node;
+            } else {
+                tail.next = node;
+                tail = tail.next;
+            }
+        }
+
+        return head;
     }
-	
-	static ListNode merge(ListNode head1, ListNode head2)
-	{
-		ListNode dummy = new ListNode(-1);
-		ListNode temp = dummy;
-
-		while (head1 != null && head2 != null) {
-			if (head1.val <= head2.val) {
-				temp.next = head1;
-				head1 = head1.next;
-			} else {
-				temp.next = head2;
-				head2 = head2.next;
-			}
-
-			temp = temp.next;
-		}
-
-		if (head1 != null) {
-			temp.next = head1;
-			// temp = temp.next;
-			// head1 = head1.next;
-		}
-
-		if (head2 != null) {
-			temp.next = head2;
-			// temp = temp.next;
-			// head2 = head2.next;
-		}
-
-		return dummy.next;
-	}
-
     public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
 
-		Scanner sc = new Scanner(System.in);
+        ListNode head = createList(sc, n);
+        printList(head);
 
-		int n = sc.nextInt();
-		ListNode head = createList(sc, n);
+        int k = sc.nextInt();
 
-		int n2 = sc.nextInt();
-		ListNode head2 = createList(sc, n2);
+        if (k >= n) {
+            System.out.println("Invalid");
+            return;
+        }
 
-		ListNode ans = merge(head1, head2);
+        // ListNode slow = head;
+        // ListNode fast = head;
 
-		printList(ans);
+        // for (int i = 0; i < k; i++) {
+        //     fast = fast.next;
+        // }
+
+        // while (fast != null && fast.next != null) {
+        //     slow = slow.next;
+        //     fast = fast.next;
+        // }
+
+        // slow.next = slow.next.next;
+
+        ListNode temp = head;
+        int i = 0;
+        while (i < k) {
+            i++;
+            temp = temp.next;
+        }
+
+        temp.next = temp.next.next;
+        
+        printList(head);
 
     }
 }
