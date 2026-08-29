@@ -33,7 +33,7 @@ class Solution {
                 continue;
             }
 
-            sb.append(ch);
+            sb.append((char)ch);
             count[ch - 'a']--;
 
             boolean isGreater = greater || ch > target.charAt(i);
@@ -64,16 +64,18 @@ class Solution {
 
         int oddCount = 0;
         for (int i=0; i<26; i++) {
-
             if (count[i] % 2 != 0) {
                 oddCount++;
                 midOddChar = (char)('a' + i);
             }
-            count[i] /= 2;
         }
 
         if (oddCount > 1) {
             return "";
+        }
+
+        for (int i=0; i<26; i++) {
+            count[i] /= 2;
         }
 
         solve(new StringBuilder(), 0, target, count, false);
