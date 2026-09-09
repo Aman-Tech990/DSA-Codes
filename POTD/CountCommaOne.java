@@ -1,8 +1,3 @@
-public class CountCommaOne {
-    
-}
-
-
 class Solution {
     public int countCommas(int n) {
         // O(N) Appraoch
