@@ -9,7 +9,7 @@ class Solution {
 
         while (start <= n) {
             result += (n - start + 1);
-            start *= 1000;
+            start *= 1000; 
         }   
 
         return result;
